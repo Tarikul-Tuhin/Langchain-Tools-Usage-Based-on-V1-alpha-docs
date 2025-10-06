@@ -21,7 +21,8 @@ def get_weather(location: str) -> str:
 model_with_tools = llm.bind_tools([get_weather])
 
 messages = [{"role": "user", "content": "What's the weather in Boston?"}]
-# Ai will break the prompt and make it ready for the tool calls so we don't have to do it manually. Ai will will generate the arguments for the tool calls from user prompts.
+# Ai will break the prompt and make it ready for the tool calls so we don't have to do it manually. 
+# Ai will will generate the arguments for the tool calls from user prompts.
 ai_message = model_with_tools.invoke(messages)
 
 print(ai_message, 'ai message') 
@@ -32,7 +33,8 @@ print(ai_message, 'ai message')
 # tool_calls=[{'name': 'get_weather', 'args': {'location': 'Boston'}, 'id': 'e8ffe1f5-fa00-4cee-8697-d1b4e3e41bd6', 'type': 'tool_call'}] 
 # usage_metadata={'input_tokens': 22, 'output_tokens': 5, 'total_tokens': 27, 'input_token_details': {'cache_read': 0}}
 
-# The blow line will append the ai message to the messages list so that the next time we call the model it has the full context of the conversation including the tool calls.
+# The blow line will append the ai message to the messages list so that 
+# the next time we call the model it has the full context of the conversation including the tool calls.
 messages.append(ai_message)
 print('messages contain ai_msg', messages)
 # ---------------- output -------------------
